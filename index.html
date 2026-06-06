@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vragenlijst voor Wenny — Unleash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --bg: #FAF7FB;
+    --bg-soft: #F2EBF5;
+    --ink: #1F1428;
+    --ink-soft: #4D3D5B;
+    --ink-light: #7C6C8B;
+    --purple: #6B3FA0;
+    --purple-deep: #3D1A5B;
+    --purple-light: #B89DD4;
+    --purple-soft: #EDE3F4;
+    --teal: #1B4A5C;
+    --teal-soft: #D4E1E6;
+    --gold: #C9A961;
+    --gold-soft: #E8DCB8;
+    --line: #E0D5E8;
+    --white: #FFFFFF;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-weight: 400;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  
+  .watercolor-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+  
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+  }
+  
+  .blob-1 {
+    top: -10%;
+    right: -5%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(107, 63, 160, 0.35) 0%, transparent 70%);
+  }
+  
+  .blob-2 {
+    top: 40%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(184, 157, 212, 0.3) 0%, transparent 70%);
+  }
+  
+  .blob-3 {
+    bottom: -5%;
+    right: 10%;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(27, 74, 92, 0.2) 0%, transparent 70%);
+  }
+  
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hero {
+    position: relative;
+    padding: 80px 32px 60px;
+    margin: 0 -32px 60px;
+    text-align: left;
+    overflow: hidden;
+  }
+  
+  .hero-watercolor {
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 600px;
+    height: 500px;
+    background: 
+      radial-gradient(ellipse at 30% 40%, rgba(107, 63, 160, 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 60%, rgba(61, 26, 91, 0.5) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 80%, rgba(27, 74, 92, 0.3) 0%, transparent 50%);
+    filter: blur(20px);
+    z-index: -1;
+    border-radius: 50%;
+  }
+  
+  .gold-streak {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    width: 350px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-soft), transparent);
+    transform: rotate(-12deg);
+    opacity: 0.6;
+    box-shadow: 0 0 20px rgba(201, 169, 97, 0.4);
+  }
+  
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(201, 169, 97, 0.6);
+  }
+  
+  .brand-text {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--purple-deep);
+  }
+  
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 16px;
+  }
+  
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 7vw, 64px);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    color: var(--purple-deep);
+    margin-bottom: 24px;
+  }
+  
+  h1 em {
+    font-style: italic;
+    color: var(--purple);
+    font-weight: 300;
+  }
+  
+  .subtitle {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 580px;
+    line-height: 1.65;
+  }
+  
+  .intro {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 40px 44px;
+    margin-bottom: 100px;
+    border: 1px solid var(--line);
+    position: relative;
+    box-shadow: 0 4px 24px rgba(107, 63, 160, 0.06);
+  }
+  
+  .intro::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.5;
+  }
+  
+  .intro h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 26px;
+    margin-bottom: 22px;
+    color: var(--purple-deep);
+  }
+  
+  .intro p {
+    color: var(--ink-soft);
+    margin-bottom: 16px;
+    font-size: 15.5px;
+  }
+  
+  .intro p:last-child { margin-bottom: 0; }
+  
+  .intro strong {
+    color: var(--purple-deep);
+    font-weight: 600;
+  }
+  
+  .intro .option {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  
+  .intro .option:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+  
+  .stap {
+    margin: 120px 0 70px;
+    text-align: center;
+    position: relative;
+  }
+  
+  .stap-label {
+    display: inline-block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--purple);
+    padding: 10px 22px;
+    background: var(--purple-soft);
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  
+  .stap h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(32px, 5vw, 44px);
+    color: var(--purple-deep);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  
+  .stap::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 32px auto 0;
+    opacity: 0.6;
+  }
+  
+  .blok-header {
+    margin: 90px 0 36px;
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    position: relative;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  
+  .blok-nummer {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 56px;
+    color: var(--purple-light);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  
+  .blok-titel {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 30px;
+    color: var(--purple-deep);
+    letter-spacing: -0.01em;
+  }
+  
+  .vraag-card {
+    margin-bottom: 52px;
+  }
+  
+  .vraag-titel {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--ink);
+    line-height: 1.35;
+    margin-bottom: 14px;
+    letter-spacing: -0.005em;
+  }
+  
+  .toelichting {
+    font-size: 15px;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  
+  .bekend {
+    background: var(--purple-soft);
+    border-left: 3px solid var(--purple);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    border-radius: 2px;
+    position: relative;
+  }
+  
+  .bekend::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -3px;
+    width: 3px;
+    height: 30%;
+    background: var(--gold);
+  }
+  
+  .bekend-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .bekend-label::before {
+    content: '✓';
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    background: var(--purple);
+    color: var(--purple-soft);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+  }
+  
+  .bekend ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .bekend li {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin-bottom: 7px;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.55;
+  }
+  
+  .bekend li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 8px;
+    height: 1px;
+    background: var(--purple-light);
+  }
+  
+  .bekend li:last-child { margin-bottom: 0; }
+  
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 20px 22px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    resize: vertical;
+    transition: all 0.25s ease;
+  }
+  
+  textarea::placeholder {
+    color: var(--ink-light);
+    font-style: italic;
+    opacity: 0.6;
+  }
+  
+  textarea:focus {
+    outline: none;
+    border-color: var(--purple);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(107, 63, 160, 0.1);
+  }
+  
+  textarea.filled {
+    border-color: var(--purple-light);
+    background: linear-gradient(180deg, #fff 0%, rgba(237, 227, 244, 0.3) 100%);
+  }
+  
+  .actiebalk {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--purple-deep);
+    color: white;
+    padding: 14px 8px 14px 26px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    box-shadow: 0 14px 50px rgba(61, 26, 91, 0.35);
+    z-index: 100;
+    max-width: calc(100% - 32px);
+    border: 1px solid rgba(201, 169, 97, 0.3);
+  }
+  
+  .voortgang {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+  }
+  
+  .voortgang strong {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  
+  .actiebalk button {
+    background: linear-gradient(135deg, var(--gold) 0%, #B89548 100%);
+    color: var(--purple-deep);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  
+  .actiebalk button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(201, 169, 97, 0.4);
+  }
+  
+  .save-status {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+  }
+  
+  .toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--purple);
+    color: white;
+    padding: 16px 28px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 200;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 10px 30px rgba(107, 63, 160, 0.4);
+    border: 1px solid rgba(201, 169, 97, 0.4);
+  }
+  
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  .scheiding {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 50px 0;
+  }
+  
+  .scheiding-lijn {
+    height: 1px;
+    width: 40px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  
+  .scheiding-symbool {
+    color: var(--purple-light);
+    font-size: 18px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+  }
+  
+  .dankbericht {
+    text-align: center;
+    margin-top: 120px;
+    padding: 60px 40px;
+    background: linear-gradient(135deg, var(--purple-soft) 0%, rgba(212, 225, 230, 0.4) 100%);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .dankbericht::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+  }
+  
+  .dankbericht h3 {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 32px;
+    color: var(--purple-deep);
+    margin-bottom: 16px;
+  }
+  
+  .dankbericht p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  
+  @media (max-width: 640px) {
+    .container { padding: 0 20px 140px; }
+    .hero { padding: 60px 24px 40px; margin: 0 -20px 40px; }
+    .intro { padding: 32px 26px; margin-bottom: 70px; }
+    .blok-header { flex-direction: column; gap: 6px; align-items: flex-start; }
+    .blok-nummer { font-size: 42px; }
+    .blok-titel { font-size: 24px; }
+    .vraag-titel { font-size: 19px; }
+    .dankbericht { padding: 50px 28px; margin-top: 80px; }
+    .actiebalk { 
+      flex-direction: row;
+      gap: 12px;
+      padding: 12px 8px 12px 18px;
+      bottom: 16px;
+    }
+    .voortgang, .save-status { font-size: 11.5px; }
+    .actiebalk button { padding: 9px 16px; font-size: 12.5px; }
+  }
+  
+  .fade-in {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.7s ease forwards;
+  }
+  
+  @keyframes fadeIn {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .fade-in:nth-child(1) { animation-delay: 0.05s; }
+  .fade-in:nth-child(2) { animation-delay: 0.15s; }
+  .fade-in:nth-child(3) { animation-delay: 0.25s; }
+</style>
+</head>
+<body>
+
+<div class="watercolor-bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-watercolor"></div>
+    <div class="gold-streak"></div>
+    
+    <div class="brand fade-in">
+      <div class="brand-dot"></div>
+      <div class="brand-text">Unleash · by Anouk Johannes</div>
+    </div>
+    
+    <div class="fade-in">
+      <div class="eyebrow">Voor Wenny — op basis van ons gesprek van 27 mei</div>
+      <h1>Jouw <em>verhaal</em><br>in vragen</h1>
+      <p class="subtitle">Geen huiswerk. Een gesprek met jezelf, in jouw eigen tempo. Je antwoorden worden automatisch bewaard in deze pagina.</p>
+    </div>
+  </div>
+
+  <div class="intro fade-in">
+    <h2>Zo werkt het</h2>
+    <p>Je hebt in onze brainstorm al heel veel verteld. Bij iedere vraag heb ik in een <strong>paars kader</strong> samengevat wat we al weten, zodat je niet alles opnieuw hoeft te zeggen. Vul aan, verdiep, of bevestig.</p>
+    
+    <div class="option">
+      <p><strong>Optie 1 — Inspreken</strong></p>
+      <p>Zet je voice-memo app aan en praat hardop. Je mag per vraag een opname maken, of gewoon doorpraten. Stuur de opname daarna naar Anouk, zij zet het om.</p>
+    </div>
+    
+    <div class="option">
+      <p><strong>Optie 2 — Typen in deze pagina</strong></p>
+      <p>Typ je antwoorden in de velden hieronder. De pagina onthoudt automatisch wat je schrijft, ook als je later terugkomt. Klik onderaan op <strong>"Stuur naar Anouk"</strong> als je klaar bent.</p>
+    </div>
+    
+    <div class="option">
+      <p>Geen druk. Een paar zinnen is genoeg, een lap tekst mag ook. Hoe ruwer en echter, hoe beter.</p>
+    </div>
+  </div>
+
+  <div class="stap">
+    <div class="stap-label">Stap 1</div>
+    <h2>Jouw programma definiëren</h2>
+  </div>
+
+  <div class="blok-header">
+    <div class="blok-nummer">01</div>
+    <div class="blok-titel">Over je cliënt</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wie is de vrouw die jij het liefst helpt?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Voornamelijk vrouwen tussen 21 en 69 jaar</li>
+        <li>Speelt: onzekerheid, externe druk, vastlopen</li>
+      </ul>
+    </div>
+    <div class="toelichting">Kun je één van deze vrouwen voor je halen en haar beschrijven alsof je haar kent? Hoe oud is ze, wat doet ze, wat speelt er thuis of op werk, waar ligt ze 's nachts wakker van?</div>
+    <textarea data-key="q1" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat zegt ze tegen zichzelf of anderen als ze vastloopt?</div>
+    <div class="toelichting">Wat zijn haar exacte woorden? (bijv. "ik kan dit niet meer", "ik weet niet wie ik ben", "ik voel me opgebrand")</div>
+    <textarea data-key="q2" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat heeft ze al geprobeerd voordat ze bij jou uitkomt?</div>
+    <div class="toelichting">Therapie, yoga, andere coaches, boeken, apps? En waarom werkte dat niet voor haar?</div>
+    <textarea data-key="q3" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="scheiding">
+    <div class="scheiding-lijn"></div>
+    <div class="scheiding-symbool">✦</div>
+    <div class="scheiding-lijn"></div>
+  </div>
+
+  <div class="blok-header">
+    <div class="blok-nummer">02</div>
+    <div class="blok-titel">Over de transformatie</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat verandert er in een vrouw na het werken met jou?</div>
+    <div class="toelichting">Niet de technische uitleg, maar wat ze zelf voelt en ervaart.</div>
+    <textarea data-key="q4" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat is het eerste wat ze merkt, al na een sessie of een paar weken?</div>
+    <textarea data-key="q5" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat kunnen mensen in haar omgeving aan haar zien veranderen?</div>
+    <textarea data-key="q6" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="scheiding">
+    <div class="scheiding-lijn"></div>
+    <div class="scheiding-symbool">✦</div>
+    <div class="scheiding-lijn"></div>
+  </div>
+
+  <div class="blok-header">
+    <div class="blok-nummer">03</div>
+    <div class="blok-titel">Over het programma zelf</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Als je dit programma een titel zou geven die voelt als jij, wat zou dat dan zijn?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Het programma gaat over zelfheling, lichaamsbewustzijn en ontsnappen aan de 'rat race'</li>
+      </ul>
+    </div>
+    <div class="toelichting">Geen perfecte naam, gewoon wat opkomt. Mag ook een werkterm of een gevoel zijn.</div>
+    <textarea data-key="q7" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Hoeveel weken of maanden zou een logisch traject zijn?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Je huidige offline pakket is 5 sessies</li>
+      </ul>
+    </div>
+    <div class="toelichting">Voor het online programma: wat zou een logische duur zijn? Korter, langer, of vergelijkbaar?</div>
+    <textarea data-key="q8" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat wil je absoluut meegeven in dit programma? Wat mag er niet ontbreken?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Je werkt met een 'freestyle' aanpak</li>
+        <li>Methodes: lichaamsbewustzijn, trance-toestanden, technieken uit Robert Bridgmans masteropleiding, Sensiotherapie</li>
+      </ul>
+    </div>
+    <div class="toelichting">Welke van deze elementen wil je sowieso in het online programma laten terugkomen? En wat zou je nog meer willen meegeven?</div>
+    <textarea data-key="q9" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat wil je juist niet?</div>
+    <div class="toelichting">Waar wil je ver vandaan blijven qua aanpak, sfeer of toon? Wat past niet bij jou?</div>
+    <textarea data-key="q10" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="scheiding">
+    <div class="scheiding-lijn"></div>
+    <div class="scheiding-symbool">✦</div>
+    <div class="scheiding-lijn"></div>
+  </div>
+
+  <div class="blok-header">
+    <div class="blok-nummer">04</div>
+    <div class="blok-titel">Over jou</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Waarom ben jij de juiste persoon om dit programma te geven?</div>
+    <div class="toelichting">Niet je cv, maar je verhaal. Wat heb je zelf doorleefd dat je dit werk zo goed snapt?</div>
+    <textarea data-key="q11" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat hoop je zelf te voelen als dit programma loopt en mensen er doorheen gaan?</div>
+    <textarea data-key="q12" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="stap">
+    <div class="stap-label">Stap 2</div>
+    <h2>Je verhaal en aanbod verdiepen</h2>
+  </div>
+
+  <p style="text-align: center; color: var(--ink-soft); font-style: italic; max-width: 580px; margin: 0 auto 70px; font-size: 15.5px; line-height: 1.65;">
+    Stap 1 zet de basis neer. Deze vragen gaan een laag dieper: je verhaal, je bewijs, en de twijfels die mensen kunnen hebben. Geen druk — gewoon een gesprek met jezelf.
+  </p>
+
+  <div class="blok-header">
+    <div class="blok-nummer">05</div>
+    <div class="blok-titel">Jouw ideale klant</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wie is je ideale klant precies?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Vrouwen 21-69 jaar met thema's onzekerheid, externe druk, vastlopen</li>
+      </ul>
+    </div>
+    <div class="toelichting">Als je nog scherper mag worden: in welke leeftijd of levensfase zit jouw ideale klant voor het online programma? Studeert ze, heeft ze jonge kinderen, zit ze midden in haar carrière?</div>
+    <textarea data-key="q13" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Hoe komt ze bij jou terecht?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Nu vooral via mond-tot-mondreclame en doorverwijzingen (o.a. van een massagetherapeut)</li>
+      </ul>
+    </div>
+    <div class="toelichting">En voor het online programma: hoe denk je dat ze jou gaan vinden? Instagram, podcast, via vriendinnen, via Google?</div>
+    <textarea data-key="q14" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat is de één-liner belofte van jouw werk?</div>
+    <div class="toelichting">Niet spiritueel, maar concreet: wat kan ze na jouw werk dat ze nu niet kan? Zeg het in één zin, alsof je het aan een sceptische vriendin uitlegt.</div>
+    <textarea data-key="q15" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Welk woord gebruiken jouw klanten voor wat jij doet?</div>
+    <div class="toelichting">Zeggen ze 'coaching', 'healing', 'begeleiding', 'gids'? Gebruik hun woorden, niet de jouwe.</div>
+    <textarea data-key="q16" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="scheiding">
+    <div class="scheiding-lijn"></div>
+    <div class="scheiding-symbool">✦</div>
+    <div class="scheiding-lijn"></div>
+  </div>
+
+  <div class="blok-header">
+    <div class="blok-nummer">06</div>
+    <div class="blok-titel">Het pijnpunt</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat voelt je ideale klant dagelijks als ze nog niet met jou heeft gewerkt?</div>
+    <div class="toelichting">Niet spiritueel omschreven, maar: wat denkt ze 's ochtends als ze wakker wordt? Wat gaat er mis?</div>
+    <textarea data-key="q17" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat heeft ze al geprobeerd?</div>
+    <div class="toelichting">Therapie, yoga, andere coaches, boeken, apps? Ze zoekt al naar antwoorden. Wat mist er nog?</div>
+    <textarea data-key="q18" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Waarom werkt dat niet voor haar?</div>
+    <div class="toelichting">Wat is de kloof? Waarom helpt alles wat ze al doet niet echt?</div>
+    <textarea data-key="q19" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat gebeurt er als ze niks doet?</div>
+    <div class="toelichting">Nog twee jaar zo doorgaan, burnout, relatie slijt, blijft klein — wat is het eerlijke gevolg?</div>
+    <textarea data-key="q20" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="scheiding">
+    <div class="scheiding-lijn"></div>
+    <div class="scheiding-symbool">✦</div>
+    <div class="scheiding-lijn"></div>
+  </div>
+
+  <div class="blok-header">
+    <div class="blok-nummer">07</div>
+    <div class="blok-titel">Het aanbod</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat is jouw hoofdaanbod voor het online programma?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Plan: gelaagde structuur — instap-groepsprogramma (toegankelijker, jongere cliënten) + premium 1-op-1 traject</li>
+        <li>Eerste focus: één kernprogramma online, geen complexiteit</li>
+      </ul>
+    </div>
+    <div class="toelichting">Met welke van de twee start je? En kun je dat al iets concreter maken: naam, prijs (al is het een richting), en wat zit erin?</div>
+    <textarea data-key="q21" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Hoe ziet de praktijk eruit?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Doel: online leeromgeving met gestructureerde cursussen, meditaties en duidelijke pakketten</li>
+      </ul>
+    </div>
+    <div class="toelichting">Hoe stel je je het voor: hoeveel modules, hoeveel live contact, hoe lang per week? Wat krijgen ze concreet (video's, meditaties, werkboeken, calls)?</div>
+    <textarea data-key="q22" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat verandert er voor haar na dit aanbod?</div>
+    <div class="toelichting">Niet "ze is meer zichzelf", maar: wat doet ze nu anders? Hoe voelt haar dag? Wat zegt haar omgeving?</div>
+    <textarea data-key="q23" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">In hoeveel tijd merkt ze resultaat?</div>
+    <div class="toelichting">Na één sessie, na vier weken, na drie maanden? Wees eerlijk.</div>
+    <textarea data-key="q24" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Waarom is dit aanbod anders dan wat ze al kent?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Jouw werk is een combinatie van coaching, healing en energetische therapie</li>
+        <li>Uniek: 'freestyle' aanpak, lichaamsbewustzijn, trance-toestanden, Robert Bridgman methode, Sensiotherapie</li>
+      </ul>
+    </div>
+    <div class="toelichting">Dit maakt jou anders dan een reguliere coach of therapeut. Kun je dat in jouw eigen woorden verwoorden? Wat doe jij wat zij niet doen?</div>
+    <textarea data-key="q25" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="scheiding">
+    <div class="scheiding-lijn"></div>
+    <div class="scheiding-symbool">✦</div>
+    <div class="scheiding-lijn"></div>
+  </div>
+
+  <div class="blok-header">
+    <div class="blok-nummer">08</div>
+    <div class="blok-titel">Over jou</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat heb jij zelf meegemaakt dat je dit werk zo goed snapt?</div>
+    <div class="bekend">
+      <div class="bekend-label">Wat we al weten</div>
+      <ul>
+        <li>Je hebt persoonlijke ervaring met de worstelingen van een kind en een vechtscheiding</li>
+      </ul>
+    </div>
+    <div class="toelichting">Voor dit programma (rat race / zelfheling / lichaamsbewustzijn): welke pijn ken jij zelf van binnenuit? Welk stuk van je eigen verhaal hoort hierbij?</div>
+    <textarea data-key="q26" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat maakte jou uiteindelijk de persoon die je nu bent?</div>
+    <div class="toelichting">Het kantelpunt, de keuze, de reis — kort en eerlijk.</div>
+    <textarea data-key="q27" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat zie jij in je klanten dat anderen over het hoofd zien?</div>
+    <div class="toelichting">Wat is jouw unieke kijk op het probleem?</div>
+    <textarea data-key="q28" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="scheiding">
+    <div class="scheiding-lijn"></div>
+    <div class="scheiding-symbool">✦</div>
+    <div class="scheiding-lijn"></div>
+  </div>
+
+  <div class="blok-header">
+    <div class="blok-nummer">09</div>
+    <div class="blok-titel">Bewijs dat het werkt</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Welke klant is het meest concreet veranderd na jouw werk?</div>
+    <div class="toelichting">Beschrijf haar situatie voor en na. Wat zei ze letterlijk tegen jou?</div>
+    <textarea data-key="q29" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat zijn de meest gehoorde reacties na een sessie of programma?</div>
+    <div class="toelichting">Wat zeggen mensen direct erna? Eerste zin, niet na een week nadenken.</div>
+    <textarea data-key="q30" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Is er een resultaat dat je steeds terugziet bij klanten?</div>
+    <div class="toelichting">Iets wat bijna altijd gebeurt, ook als ze er niet specifiek om vroegen?</div>
+    <textarea data-key="q31" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="scheiding">
+    <div class="scheiding-lijn"></div>
+    <div class="scheiding-symbool">✦</div>
+    <div class="scheiding-lijn"></div>
+  </div>
+
+  <div class="blok-header">
+    <div class="blok-nummer">10</div>
+    <div class="blok-titel">Drempels en twijfels</div>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat zeiden vrouwen die bijna ja zeiden maar toch afhaakten?</div>
+    <div class="toelichting">Prijs, timing, twijfel of het werkt, scepticisme over spiritueel werk — wat hoorde je?</div>
+    <textarea data-key="q32" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat is jouw garantie of veiligheidsnet?</div>
+    <div class="toelichting">Eerste sessie vrijblijvend, kennismakingsgesprek, geen gedoe als het niet klikt? Wat verlaagt de drempel?</div>
+    <textarea data-key="q33" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="vraag-card">
+    <div class="vraag-titel">Wat kost het haar als ze het uitstelt?</div>
+    <div class="toelichting">Niet manipuleren, maar eerlijk: wat kost wachten haar concreet?</div>
+    <textarea data-key="q34" placeholder="Typ hier je antwoord..."></textarea>
+  </div>
+
+  <div class="dankbericht">
+    <h3>Dankjewel</h3>
+    <p>Klik hieronder op <strong>"Stuur naar Anouk"</strong> om je antwoorden te downloaden. Stuur het tekstbestand naar Anouk en zij gaat ermee aan de slag.</p>
+  </div>
+
+</div>
+
+<div class="actiebalk">
+  <div class="voortgang"><strong id="aantal">0</strong> / 34</div>
+  <div class="save-status" id="saveStatus">opgeslagen ✓</div>
+  <button onclick="exporteer()">Stuur naar Anouk</button>
+</div>
+
+<div class="toast" id="toast">Antwoorden gedownload — stuur het bestand naar Anouk!</div>
+
+<script>
+  const textareas = document.querySelectorAll('textarea');
+  const aantalEl = document.getElementById('aantal');
+  const saveStatusEl = document.getElementById('saveStatus');
+  const STORAGE_KEY = 'wenny-unleash-vragenlijst';
+  let saveTimer;
+  
+  function laad() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (data) {
+        const antwoorden = JSON.parse(data);
+        textareas.forEach(ta => {
+          const key = ta.dataset.key;
+          if (antwoorden[key]) {
+            ta.value = antwoorden[key];
+            ta.classList.add('filled');
+          }
+        });
+      }
+    } catch(e) { console.log('Geen opgeslagen antwoorden'); }
+    updateVoortgang();
+  }
+  
+  function bewaar() {
+    const antwoorden = {};
+    textareas.forEach(ta => {
+      antwoorden[ta.dataset.key] = ta.value;
+    });
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(antwoorden));
+      saveStatusEl.textContent = 'opgeslagen ✓';
+    } catch(e) {
+      saveStatusEl.textContent = 'opslaan mislukt';
+    }
+  }
+  
+  function updateVoortgang() {
+    let ingevuld = 0;
+    textareas.forEach(ta => {
+      if (ta.value.trim().length > 0) {
+        ingevuld++;
+        ta.classList.add('filled');
+      } else {
+        ta.classList.remove('filled');
+      }
+    });
+    aantalEl.textContent = ingevuld;
+  }
+  
+  textareas.forEach(ta => {
+    ta.addEventListener('input', () => {
+      saveStatusEl.textContent = 'opslaan...';
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        bewaar();
+        updateVoortgang();
+      }, 500);
+    });
+  });
+  
+  function exporteer() {
+    let tekst = 'VRAGENLIJST WENNY — ANTWOORDEN\n';
+    tekst += 'Unleash by Anouk Johannes\n';
+    tekst += '=================================\n\n';
+    tekst += 'Datum: ' + new Date().toLocaleDateString('nl-NL') + '\n\n';
+    
+    const blokken = document.querySelectorAll('.blok-header, .stap, .vraag-card');
+    blokken.forEach(el => {
+      if (el.classList.contains('stap')) {
+        const label = el.querySelector('.stap-label').textContent;
+        const titel = el.querySelector('h2').textContent;
+        tekst += '\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
+        tekst += label.toUpperCase() + ': ' + titel + '\n';
+        tekst += '━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
+      } else if (el.classList.contains('blok-header')) {
+        const titel = el.querySelector('.blok-titel').textContent;
+        tekst += '\n— ' + titel.toUpperCase() + ' —\n\n';
+      } else if (el.classList.contains('vraag-card')) {
+        const titel = el.querySelector('.vraag-titel').textContent;
+        const ta = el.querySelector('textarea');
+        const antwoord = ta.value.trim() || '(niet ingevuld)';
+        tekst += 'V: ' + titel + '\n';
+        tekst += 'A: ' + antwoord + '\n\n';
+      }
+    });
+    
+    const blob = new Blob([tekst], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Vragenlijst-Wenny-antwoorden.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+  
+  laad();
+</script>
+
+</body>
+</html>
